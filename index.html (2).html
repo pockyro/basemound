@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BASEMOUND — 2027 KBO Data Center</title>
+<style>
+:root{--bg:#0a0d11;--surface:#11171e;--surface2:#171f28;--line:#28323d;--text:#eef2f5;--muted:#8e9aa6;--accent:#dce5ec;--soft:#a8b6c2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Malgun Gothic",sans-serif}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);position:sticky;top:0;background:#0a0d11ed;backdrop-filter:blur(10px);z-index:3}
+.logo{font-size:21px;font-weight:900;letter-spacing:2px}.logo span{font-weight:400;color:var(--muted)}.meta{font-size:10px;letter-spacing:1.6px;color:var(--muted)}
+main{max-width:1250px;margin:auto;padding:38px 24px 60px}.kicker{font-size:10px;letter-spacing:2px;color:var(--soft);font-weight:bold}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:12px 0 28px}.hero h1{font-size:clamp(38px,6vw,64px);letter-spacing:-3px;line-height:.98;margin:0 0 14px}.hero p{color:var(--muted);font-size:13px;margin:0}.season{border:1px solid #3b4854;padding:10px 13px;font-size:11px;white-space:nowrap;color:#c7d1d9}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:var(--surface);border:1px solid var(--line);padding:17px}.metric label{font-size:10px;color:var(--muted);letter-spacing:1px}.metric strong{display:block;font-size:27px;margin-top:8px}.metric small{font-size:10px;color:var(--muted);font-weight:400}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:28px 0 24px;overflow:auto}nav button{border:0;background:none;color:var(--muted);padding:13px 16px;white-space:nowrap;cursor:pointer;font-size:12px;border-bottom:2px solid transparent}nav button.active{color:white;border-color:#e7edf2}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}.section-title h2{font-size:16px;margin:0}.section-title span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.panel{background:var(--surface);border:1px solid var(--line);padding:19px;margin-bottom:14px}.empty{border:1px dashed #3a4652;background:#0d1217;text-align:center;padding:34px 15px;color:var(--muted);font-size:12px;line-height:1.7}.empty b{display:block;color:var(--text);font-size:14px;margin-bottom:7px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}input,select{background:#0b1015;color:var(--text);border:1px solid #34404c;padding:10px 11px;border-radius:2px;font-size:12px}input{flex:1;min-width:190px}select{min-width:130px}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:610px;font-size:12px}th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.8px;font-weight:600;border-bottom:1px solid var(--line);padding:12px 9px}td{padding:12px 9px;border-bottom:1px solid #222c35}tr:last-child td{border-bottom:0}.bold{font-weight:700}.muted{color:var(--muted)}.teams{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.team{border:1px solid var(--line);background:var(--surface);padding:15px;min-height:100px}.team small{font-size:10px;color:var(--muted);letter-spacing:1px}.team b{display:block;font-size:15px;margin:9px 0 6px}.team span{font-size:11px;color:var(--muted)}
+.note{font-size:10px;line-height:1.7;color:#788592;margin-top:12px}.hidden{display:none!important}.footer{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;color:#697682;font-size:10px;line-height:1.8}.pill{display:inline-block;border:1px solid #3a4652;padding:4px 7px;color:#aebbc6;font-size:10px}
+@media(max-width:760px){main{padding:27px 16px 45px}.metrics{grid-template-columns:repeat(2,1fr)}.teams{grid-template-columns:repeat(2,1fr)}.hero{align-items:flex-start;flex-direction:column}.season{margin-top:0}}
+</style>
+</head>
+<body>
+<header><div class="logo">BASEMOUND <span>/ 2027</span></div><div class="meta">KBO LEAGUE · DATA CENTER</div></header>
+<main>
+<div class="kicker">KOREA BASEBALL ORGANIZATION · 2027 SEASON</div>
+<div class="hero"><div><h1>THE GAME.<br>IN NUMBERS.</h1><p>2027 KBO 리그 데이터 센터 · 일정과 기록을 한곳에서</p></div><div class="season">2027 REGULAR SEASON</div></div>
+<div class="metrics">
+<div class="metric"><label>CLUBS · 구단</label><strong>10 <small>TEAMS</small></strong></div>
+<div class="metric"><label>PRE-ASSIGNED · 우선 편성</label><strong>675 <small>GAMES</small></strong></div>
+<div class="metric"><label>SEASON TOTAL · 시즌 총 경기</label><strong>720 <small>GAMES</small></strong></div>
+<div class="metric"><label>OPENING DAY · 개막</label><strong>03.20 <small>SAT</small></strong></div>
+</div>
+<nav>
+<button class="active" data-tab="overview">OVERVIEW · 개요</button>
+<button data-tab="schedule">SCHEDULE · 경기 일정</button>
+<button data-tab="teams">TEAMS · 구단</button>
+<button data-tab="players">PLAYERS · 선수 기록</button>
+<button data-tab="standings">STANDINGS · 순위</button>
+</nav>
+<section id="overview">
+<div class="section-title"><h2>SEASON INFO · 시즌 주요 정보</h2><span>2027 KBO</span></div>
+<div class="panel"><table><thead><tr><th>DATE · 날짜</th><th>EVENT · 일정</th><th>DETAIL · 내용</th></tr></thead><tbody>
+<tr><td class="bold">03.20 SAT</td><td class="bold">Opening Day · 정규시즌 개막</td><td class="muted">전국 5개 구장 개막 2연전</td></tr>
+<tr><td class="bold">05.05 WED</td><td class="bold">Children's Day · 어린이날</td><td class="muted">잠실·고척·대전·사직·창원</td></tr>
+<tr><td class="bold">07.03 SAT</td><td class="bold">All-Star Game · 올스타전</td><td class="muted">개최 예정</td></tr>
+<tr><td class="bold">07.08 THU</td><td class="bold">Second Half · 후반기 시작</td><td class="muted">4연전으로 재개</td></tr>
+<tr><td class="bold">08.29 SUN</td><td class="bold">Schedule Phase 1 · 우선 편성 종료</td><td class="muted">팀당 135경기 편성 기준</td></tr>
+</tbody></table></div>
+<div class="section-title"><h2>LIVE DATA · 실시간 데이터</h2><span>PRE-SEASON</span></div>
+<div class="panel"><div class="empty"><b>SEASON NOT STARTED · 시즌 개막 전</b>아직 2027 정규시즌 경기가 시작되지 않았습니다.<br>실제 경기 결과, 선수 기록, 팀 순위는 임의로 채우지 않고 공식 기록이 확인된 뒤 표시합니다.</div></div>
+</section>
+<section id="schedule" class="hidden">
+<div class="section-title"><h2>SCHEDULE · 경기 일정</h2><span id="count">OPEN OFFICIAL SCHEDULE</span></div>
+<div class="panel">
+<div class="controls"><input id="query" placeholder="구단명 또는 구장 검색 · Search team / stadium"><select id="month"><option value="">전체 월 · All months</option><option value="03">3월</option><option value="04">4월</option><option value="05">5월</option><option value="06">6월</option><option value="07">7월</option><option value="08">8월</option></select><select id="club"><option value="">전체 구단 · All teams</option></select></div>
+<div class="empty"><b>OFFICIAL FIXTURE DATA · 공식 일정표</b>정확한 675경기 전체 대진을 보장하기 위해 KBO 원본 일정표를 기준으로 표시합니다.<br>아래 공식 일정 페이지에서 2027년 월별 대진을 확인할 수 있습니다.<br><br><a href="https://www.koreabaseball.com/Schedule/Calendar.aspx" target="_blank" rel="noopener" style="color:#dce5ec">KBO 공식 경기 일정 열기 ↗</a></div>
+<p class="note">2027시즌은 팀당 144경기, 총 720경기입니다. 8월 29일까지 675경기가 우선 편성됐고, 나머지 45경기(팀당 9경기)는 추후 편성됩니다. 임의로 일정을 만들어 넣지 않았습니다.</p>
+</div>
+</section>
+<section id="teams" class="hidden"><div class="section-title"><h2>TEAMS · 10개 구단</h2><span>CLUB DIRECTORY</span></div><div class="teams" id="teamGrid"></div></section>
+<section id="players" class="hidden"><div class="section-title"><h2>PLAYER RECORDS · 선수 기록</h2><span>2027 REGULAR SEASON</span></div><div class="panel"><div class="controls"><input id="playerQuery" placeholder="선수 이름 검색 · Search player"><select id="playerClub"><option value="">전체 구단 · All teams</option></select></div><div class="empty"><b>NO PLAYER STATS YET · 등록된 시즌 기록 없음</b>시즌 개막 전이므로 타격·투수 기록은 비워 두었습니다.<br>공식 선수 명단과 시즌 기록이 확인되면 이곳에 반영합니다.</div></div></section>
+<section id="standings" class="hidden"><div class="section-title"><h2>STANDINGS · 팀 순위</h2><span>WIN / LOSS / DRAW</span></div><div class="panel"><div class="empty"><b>STANDINGS NOT AVAILABLE · 순위 미집계</b>시즌이 시작되지 않아 승·패·무, 승률, 게임 차를 표시하지 않습니다.</div></div></section>
+<div class="footer">BASEMOUND · 2027 KBO DATA PROJECT<br>Schedule facts based on KBO's announcement dated 2026.12.18. Independent fan-made project; not an official KBO service.</div>
+</main>
+<script>
+const teams=[
+["LG","LG 트윈스","잠실야구장"],["DOO","두산 베어스","잠실야구장"],["SSG","SSG 랜더스","인천SSG랜더스필드"],["KT","KT 위즈","수원 KT 위즈 파크"],["KIA","KIA 타이거즈","광주-기아 챔피언스 필드"],["SAM","삼성 라이온즈","대구 삼성 라이온즈 파크"],["LOT","롯데 자이언츠","사직야구장"],["HAN","한화 이글스","대전 한화생명 볼파크"],["NC","NC 다이노스","창원NC파크"],["KIW","키움 히어로즈","고척스카이돔"]];
+const grid=document.getElementById("teamGrid");
+teams.forEach(t=>{grid.insertAdjacentHTML("beforeend",`<article class="team"><small>${t[0]} · CLUB</small><b>${t[1]}</b><span>${t[2]}</span></article>`);for(const id of ["club","playerClub"]){const o=document.createElement("option");o.value=t[0];o.textContent=t[1];document.getElementById(id).appendChild(o)}});
+document.querySelectorAll("nav button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(btn.dataset.tab).classList.remove("hidden")}));
+</script>
+</body></html>
